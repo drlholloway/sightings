@@ -9,7 +9,7 @@ dependencies:
   dca75_device: ^0.1.0
   dca75_protocol: ^0.1.0
   drift: ^2.35.4
-  sqlite3: ^3.0.0
+  sqlite3: ^3.9.3
   path: ^1.9.0
 dev_dependencies:
   build_runner: ^2.4.0
