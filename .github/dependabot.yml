@@ -9,6 +9,16 @@ updates:
     groups:
       dart:
         patterns: ["*"]
+    # flutter_test pins test_api, so test, test_api and test_core can only
+    # move with Flutter, and build_runner's analyzer has to agree
+    # with them.
+    # The Flutter release check workflow opens an issue when a
+    # new stable Flutter ships; lift these as part of that upgrade.
+    ignore:
+      - dependency-name: test
+      - dependency-name: test_api
+      - dependency-name: test_core
+      - dependency-name: build_runner
   - package-ecosystem: gradle
     directory: /apps/workbench/android
     schedule:
