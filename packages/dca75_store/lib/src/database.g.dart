@@ -4283,16 +4283,16 @@ class $$DevicesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (sessionsRefs)
-                    await $_getPrefetchedData<Device, $DevicesTable, Session>(
+                    await $_getPrefetchedDataByColumns<Device, $DevicesTable,
+                            Session, $SessionsTable>(
                         currentTable: table,
                         referencedTable:
                             $$DevicesTableReferences._sessionsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$DevicesTableReferences(db, table, p0)
                                 .sessionsRefs,
-                        referencedItemsForCurrentItem:
-                            (item, referencedItems) => referencedItems
-                                .where((e) => e.deviceSerial == item.serial),
+                        currentColumn: 'serial',
+                        referencedColumn: 'device_serial',
                         typedResults: items)
                 ];
               },
@@ -4711,29 +4711,27 @@ class $$SessionsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (readingsRefs)
-                    await $_getPrefetchedData<Session, $SessionsTable,
-                            ReadingEntity>(
+                    await $_getPrefetchedDataByColumns<Session, $SessionsTable,
+                            ReadingEntity, $ReadingsTable>(
                         currentTable: table,
                         referencedTable:
                             $$SessionsTableReferences._readingsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$SessionsTableReferences(db, table, p0)
                                 .readingsRefs,
-                        referencedItemsForCurrentItem:
-                            (item, referencedItems) => referencedItems
-                                .where((e) => e.sessionId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'session_id',
                         typedResults: items),
                   if (sweepsRefs)
-                    await $_getPrefetchedData<Session, $SessionsTable,
-                            SweepEntity>(
+                    await $_getPrefetchedDataByColumns<Session, $SessionsTable,
+                            SweepEntity, $SweepsTable>(
                         currentTable: table,
                         referencedTable:
                             $$SessionsTableReferences._sweepsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$SessionsTableReferences(db, table, p0).sweepsRefs,
-                        referencedItemsForCurrentItem:
-                            (item, referencedItems) => referencedItems
-                                .where((e) => e.sessionId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'session_id',
                         typedResults: items)
                 ];
               },
@@ -5291,42 +5289,42 @@ class $$ReadingsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (readingParamsRefs)
-                    await $_getPrefetchedData<ReadingEntity, $ReadingsTable,
-                            ReadingParam>(
+                    await $_getPrefetchedDataByColumns<ReadingEntity,
+                            $ReadingsTable, ReadingParam, $ReadingParamsTable>(
                         currentTable: table,
                         referencedTable: $$ReadingsTableReferences
                             ._readingParamsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$ReadingsTableReferences(db, table, p0)
                                 .readingParamsRefs,
-                        referencedItemsForCurrentItem:
-                            (item, referencedItems) => referencedItems
-                                .where((e) => e.readingId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'reading_id',
                         typedResults: items),
                   if (readingTagsRefs)
-                    await $_getPrefetchedData<ReadingEntity, $ReadingsTable,
-                            ReadingTagEntity>(
+                    await $_getPrefetchedDataByColumns<
+                            ReadingEntity,
+                            $ReadingsTable,
+                            ReadingTagEntity,
+                            $ReadingTagsTable>(
                         currentTable: table,
                         referencedTable:
                             $$ReadingsTableReferences._readingTagsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$ReadingsTableReferences(db, table, p0)
                                 .readingTagsRefs,
-                        referencedItemsForCurrentItem:
-                            (item, referencedItems) => referencedItems
-                                .where((e) => e.readingId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'reading_id',
                         typedResults: items),
                   if (sweepsRefs)
-                    await $_getPrefetchedData<ReadingEntity, $ReadingsTable,
-                            SweepEntity>(
+                    await $_getPrefetchedDataByColumns<ReadingEntity,
+                            $ReadingsTable, SweepEntity, $SweepsTable>(
                         currentTable: table,
                         referencedTable:
                             $$ReadingsTableReferences._sweepsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$ReadingsTableReferences(db, table, p0).sweepsRefs,
-                        referencedItemsForCurrentItem:
-                            (item, referencedItems) => referencedItems
-                                .where((e) => e.readingId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'reading_id',
                         typedResults: items)
                 ];
               },
@@ -5885,29 +5883,27 @@ class $$PartsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (binsRefs)
-                    await $_getPrefetchedData<PartEntity, $PartsTable,
-                            BinEntity>(
+                    await $_getPrefetchedDataByColumns<PartEntity, $PartsTable,
+                            BinEntity, $BinsTable>(
                         currentTable: table,
                         referencedTable:
                             $$PartsTableReferences._binsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$PartsTableReferences(db, table, p0).binsRefs,
-                        referencedItemsForCurrentItem: (item,
-                                referencedItems) =>
-                            referencedItems.where((e) => e.partId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'part_id',
                         typedResults: items),
                   if (readingTagsRefs)
-                    await $_getPrefetchedData<PartEntity, $PartsTable,
-                            ReadingTagEntity>(
+                    await $_getPrefetchedDataByColumns<PartEntity, $PartsTable,
+                            ReadingTagEntity, $ReadingTagsTable>(
                         currentTable: table,
                         referencedTable:
                             $$PartsTableReferences._readingTagsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$PartsTableReferences(db, table, p0)
                                 .readingTagsRefs,
-                        referencedItemsForCurrentItem: (item,
-                                referencedItems) =>
-                            referencedItems.where((e) => e.partId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'part_id',
                         typedResults: items)
                 ];
               },
@@ -6229,17 +6225,16 @@ class $$BinsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (readingTagsRefs)
-                    await $_getPrefetchedData<BinEntity, $BinsTable,
-                            ReadingTagEntity>(
+                    await $_getPrefetchedDataByColumns<BinEntity, $BinsTable,
+                            ReadingTagEntity, $ReadingTagsTable>(
                         currentTable: table,
                         referencedTable:
                             $$BinsTableReferences._readingTagsRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$BinsTableReferences(db, table, p0)
                                 .readingTagsRefs,
-                        referencedItemsForCurrentItem: (item,
-                                referencedItems) =>
-                            referencedItems.where((e) => e.binId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'bin_id',
                         typedResults: items)
                 ];
               },
@@ -7181,17 +7176,16 @@ class $$SweepsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (sweepTracesRefs)
-                    await $_getPrefetchedData<SweepEntity, $SweepsTable,
-                            SweepTraceEntity>(
+                    await $_getPrefetchedDataByColumns<SweepEntity,
+                            $SweepsTable, SweepTraceEntity, $SweepTracesTable>(
                         currentTable: table,
                         referencedTable:
                             $$SweepsTableReferences._sweepTracesRefsTable(db),
                         managerFromTypedResult: (p0) =>
                             $$SweepsTableReferences(db, table, p0)
                                 .sweepTracesRefs,
-                        referencedItemsForCurrentItem: (item,
-                                referencedItems) =>
-                            referencedItems.where((e) => e.sweepId == item.id),
+                        currentColumn: 'id',
+                        referencedColumn: 'sweep_id',
                         typedResults: items)
                 ];
               },
