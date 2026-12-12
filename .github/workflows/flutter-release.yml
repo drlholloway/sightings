@@ -1,0 +1,57 @@
+name: Flutter release check
+
+# Dependabot can't update the Flutter SDK, and dependabot.yml holds back
+# the packages flutter_test pins. Once a week this compares FLUTTER_VERSION
+# in test.yml with the latest stable Flutter and keeps one open issue as
+# the reminder to upgrade.
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Compare with the latest stable Flutter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pinned=$(gh api "repos/$GH_REPO/contents/.github/workflows/test.yml" \
+            -H "Accept: application/vnd.github.raw" \
+            | grep -m1 -oE "FLUTTER_VERSION: *'?[0-9.]+" | grep -oE '[0-9.]+$')
+          latest=$(curl --proto '=https' --tlsv1.2 -fsSL \
+            https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json \
+            | jq -r '.current_release.stable as $h | .releases[] | select(.hash == $h) | .version')
+          echo "Pinned: $pinned. Latest stable: $latest."
+          if [ -z "$pinned" ] || [ -z "$latest" ]; then
+            echo "::error::Could not read one of the versions."
+            exit 1
+          fi
+          newest=$(printf '%s\n%s\n' "$pinned" "$latest" | sort -V | tail -1)
+          [ "$newest" = "$pinned" ] && exit 0
+
+          title="Upgrade Flutter from $pinned to $latest"
+          body="Flutter $latest is the latest stable release; CI pins $pinned.
+
+          - [ ] Upgrade Flutter on the dev machine and run \`flutter pub get\`.
+          - [ ] Rewrite any other lock files the build keeps (see the comment above FLUTTER_VERSION in test.yml).
+          - [ ] Set FLUTTER_VERSION to $latest in every workflow.
+          - [ ] Remove the \`ignore\` entries under pub in \`.github/dependabot.yml\` that the new flutter_test allows, and update their comment.
+
+          Release notes: https://docs.flutter.dev/release/release-notes
+
+          Opened by the Flutter release check workflow. It updates this issue when a newer release ships, and stops once FLUTTER_VERSION is current."
+          existing=$(gh issue list --state open --search 'in:title "Upgrade Flutter from"' \
+            --json number,title --jq '.[] | select(.title | startswith("Upgrade Flutter from")) | .number' | head -1)
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$title" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
