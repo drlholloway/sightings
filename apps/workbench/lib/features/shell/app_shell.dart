@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dca75_device/dca75_device.dart';
 import 'package:dca75_transport/dca75_transport.dart';
-import 'package:flutter/material.dart' hide ConnectionState;
+import 'package:material_ui/material_ui.dart' hide ConnectionState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
