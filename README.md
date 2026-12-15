@@ -47,7 +47,7 @@ packaging/                 udev rule, macOS libusb bundling
 
 ## Building
 
-Requirements: Flutter stable (3.47+), and for desktop `libusb-1.0`
+Requirements: Flutter stable (3.50+), and for desktop `libusb-1.0`
 (`brew install libusb` / `apt install libusb-1.0-0-dev`). Android needs the
 SDK (platform 36) and a JDK.
 
