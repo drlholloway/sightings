@@ -37,7 +37,7 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install libusb
       - run: flutter pub get --enforce-lockfile
-      - run: dart analyze
+      - run: dart analyze --fatal-infos
       - name: test packages
         run: |
           for p in packages/dca75_protocol packages/dca75_transport packages/dca75_device packages/dca75_circuits packages/dca75_store tools/dca75_cli; do

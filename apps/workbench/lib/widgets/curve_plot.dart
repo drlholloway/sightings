@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:dca75_device/dca75_device.dart';
 import 'package:dca75_protocol/dca75_protocol.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 

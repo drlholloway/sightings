@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An outlined card with a small-caps title, an optional action at the end
 /// of the title row, and the card's content below.

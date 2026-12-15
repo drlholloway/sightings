@@ -7,7 +7,7 @@ import 'package:dca75_protocol/dca75_protocol.dart';
 import 'package:dca75_store/dca75_store.dart';
 import 'package:dca75_transport/dca75_transport.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -67,8 +67,9 @@ Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
   );
 }
 
-/// Pumps a few frames so loads from the in-memory database land.
-Future<void> settle(WidgetTester tester, [int frames = 6]) async {
+/// Pumps a few frames so loads from the in-memory database land and the page
+/// transition finishes, leaving only the new page on screen.
+Future<void> settle(WidgetTester tester, [int frames = 12]) async {
   for (var i = 0; i < frames; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
