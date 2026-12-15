@@ -23,7 +23,7 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Development setup
 
-Requirements: Flutter stable 3.47 or newer, `libusb-1.0` for desktop
+Requirements: Flutter stable 3.50 or newer, `libusb-1.0` for desktop
 (`brew install libusb` / `apt install libusb-1.0-0-dev`), and for Android the SDK
 (platform 36) plus JDK 17 or newer.
 

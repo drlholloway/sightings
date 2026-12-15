@@ -15,7 +15,7 @@ permissions:
 # `flutter pub get`, commit pubspec.lock, and put the new version here and
 # in test.yml.
 env:
-  FLUTTER_VERSION: 3.47.2
+  FLUTTER_VERSION: 3.50.3
 
 jobs:
   version:
